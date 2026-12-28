@@ -61,6 +61,23 @@
             letter-spacing: 3px;
         }
 
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-image {
+            display: block;
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border: 1px solid rgba(0, 200, 255, 0.24);
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(0, 200, 255, 0.12);
+        }
+
         .logo span {
             color: #00c8ff;
         }
@@ -191,6 +208,55 @@
             flex-direction: column;
             align-items: flex-start;
             line-height: 1.3;
+        }
+
+        .server-section {
+            padding: 20px 0 10px;
+            text-align: center;
+        }
+
+        .server-card {
+            max-width: 620px;
+            margin: 0 auto;
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 200, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 200, 255, 0.08);
+        }
+
+        .server-card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: #00c8ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .server-address {
+            display: block;
+            width: min(100%, 420px);
+            margin: 18px auto 10px;
+            padding: 16px 18px;
+            background: rgba(0, 200, 255, 0.05);
+            border: 1px solid rgba(0, 200, 255, 0.3);
+            border-radius: 10px;
+            color: #00c8ff;
+            font-family: monospace;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            cursor: text;
+        }
+
+        .server-address:focus {
+            outline: none;
+            border-color: #a855f7;
+        }
+
+        .server-hint {
+            color: #888;
+            font-size: 14px;
         }
 
         /* Registration form */
@@ -364,7 +430,10 @@
     <!-- Header -->
     <header>
         <div class="container header-inner">
-            <div class="logo">Sofia</div>
+            <div class="brand">
+                <img class="brand-image" src="images/minecraft-flower-logo.jpeg" alt="Minecraft flower logo">
+                <div class="logo">Sofia</div>
+            </div>
             <ul class="nav-links">
                 <li><a href="#downloads">Downloads</a></li>
                 <li><a href="#register">Sign up</a></li>
@@ -409,6 +478,24 @@
                         <span class="os-name">deb • rpm • AppImage</span>
                     </span>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minecraft server address, visible before sign-up -->
+    <section id="server" class="server-section">
+        <div class="container">
+            <div class="server-card fade-in">
+                <h2>Minecraft Server</h2>
+                <input
+                    class="server-address"
+                    type="text"
+                    value="94.237.44.169:443"
+                    aria-label="Minecraft server address"
+                    readonly
+                    onclick="this.select()"
+                >
+                <p class="server-hint">Click the address to select it, then copy it into Multiplayer → Direct Connect.</p>
             </div>
         </div>
     </section>
